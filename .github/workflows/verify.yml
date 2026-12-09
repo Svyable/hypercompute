@@ -1,19 +1,34 @@
-name: Verify
+name: Verify Lean proof
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
       - name: Build
-        run: lake build
+        run: |
+          lake exe cache get
+          lake build
       - name: Sorry gate
         run: |
-          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' Hypercompute.lean Hypercompute/ | grep -v '^.*--'; then
+          set -o pipefail
+          lake env lean Hypercompute.lean
+          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' Hypercompute.lean Hypercompute/ | grep -v '^[[:space:]]*--'; then
             echo "sorry/admit found in proof files"
             exit 1
           fi
