@@ -27,9 +27,8 @@ jobs:
       - name: Sorry gate
         run: |
           set -o pipefail
-          lake env lean Hypercompute.lean
-          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b' Hypercompute.lean Hypercompute/ | grep -v '^[[:space:]]*--'; then
-            echo "sorry/admit found in proof files"
-            exit 1
+          lake env lean Hypercompute.lean 2>&1 | tee lean-output.txt
+          if grep -q "declaration uses 'sorry'" lean-output.txt; then
+            echo "SORRY found in Hypercompute path"; exit 1
           fi
-          echo "no sorry/admit in proof files"
+          grep -o "depends on axioms: \[[^]]*\]" lean-output.txt || echo "no axioms output (check manually)"

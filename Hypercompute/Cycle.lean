@@ -27,3 +27,5 @@ theorem exists_periodic_point {N : ℕ} (f : Fin N → Fin N) (x₀ : Fin N) :
       congr 1
       omega
     rw [hstep, h]
+
+#print axioms exists_periodic_point
