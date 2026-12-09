@@ -1,6 +1,6 @@
 name = "hypercompute"
 version = "0.1.0"
-defaultTargets = ["hypercompute"]
+defaultTargets = ["Hypercompute"]
 
 [[require]]
 name = "mathlib"
