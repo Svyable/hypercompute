@@ -1,0 +1,12 @@
+name = "hypercompute"
+version = "0.1.0"
+defaultTargets = ["hypercompute"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0653561"
+
+[[lean_lib]]
+name = "Hypercompute"
+roots = ["Hypercompute"]
