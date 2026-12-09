@@ -151,7 +151,25 @@ Pipeline per target: scan → spec → define → attack → concentrate → cer
   for the interesting case) nor by mechanism (premise fails). This strengthens
   1X2's REFUTED verdict rather than softening it.
 
-## Ranked targets
+## Attack results (Dec 8, 2026)
+
+- **H1 (MH-REDUCTION) — DONE, written-only.** `attack/MH-REDUCTION.md`: Thm 11(iv)
+  reduces to a false lemma (scope vacuity + blueshift premise fails for Kerr).
+  Reduction, not a Lean theorem (rebuttal needs GR in Lean, which does not exist).
+- **H4-classical — PROVED + CI GREEN.** `attack/Cycle.lean` (`exists_periodic_point`):
+  exit 0 locally in 4.8s with minimal imports, axiom audit `[propext,
+  Classical.choice, Quot.sound]` only, 0 sorry. Repo CI green on head `218319b`
+  (run 48208653083, 2m5s, Build + Sorry gate).
+- **Repo: `Svyable/hypercompute`, main `218319b`.** One repo for the lane (shared
+  definitions, single CI/audit). Toolchain v4.35.0-rc2, Mathlib rev 0653561, manifest
+  committed (copied from the 514 work clone — the 820 trap, avoided). CI: lean-action
+  `build: false` + `lake exe cache get` + `lake build` + sorry gate on Lean's own
+  "declaration uses 'sorry'" warning (NOT a source grep — the first gate failed on
+  the word "sorry" inside a doc comment; fixed in 218319b). Two earlier CI failures
+  diagnosed and fixed on the record: (1) lakefile default-target name, (2) sorry gate.
+- **H2 next check:** verify a sample of Anthropic `proof/CryptoConsistency/` bridge
+  proofs (`P_eq`, `BQP_eq`, `circuits_simulate_machine`) for sorry-freedom, then
+  restate Q-HALT in the word-RAM model. Vendoring needs Sven's go-ahead.
 
 ## Ranked targets
 
