@@ -87,14 +87,14 @@ theorem quadraticAccept_correct (a b : ℚ) :
   constructor <;> intro h <;> linarith
 
 -- Executable examples exercising every sign branch and the zero boundary.
-example : quadraticPositive 0 0 = false := by decide
-example : quadraticPositive 0 1 = true := by decide
-example : quadraticPositive 2 (-1) = true := by decide
-example : quadraticPositive 1 (-1) = false := by decide
-example : quadraticPositive (-1) 1 = true := by decide
-example : quadraticPositive (-2) 1 = false := by decide
-example : quadraticPositive (-1) (-1) = false := by decide
-example : quadraticAccept (1 / 2) 0 = false := by decide
+example : quadraticPositive 0 0 = false := by decide +kernel
+example : quadraticPositive 0 1 = true := by decide +kernel
+example : quadraticPositive 2 (-1) = true := by decide +kernel
+example : quadraticPositive 1 (-1) = false := by decide +kernel
+example : quadraticPositive (-1) 1 = true := by decide +kernel
+example : quadraticPositive (-2) 1 = false := by decide +kernel
+example : quadraticPositive (-1) (-1) = false := by decide +kernel
+example : quadraticAccept (1 / 2) 0 = false := by decide +kernel
 
 end Hypercompute
 
